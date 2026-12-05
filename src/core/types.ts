@@ -20,6 +20,8 @@ export interface BookManifest {
   pagesWithoutText: number;
   schemaVersion: number;
   errorMessage?: string;
+  bundledPdfUrl?: string;
+  bundledIndexUrl?: string;
 }
 
 export interface IndexedPage {

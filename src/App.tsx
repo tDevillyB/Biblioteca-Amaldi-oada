@@ -32,8 +32,10 @@ import {
 } from './core/types';
 import { webStorageAdapter } from './web/indexedDbStorage';
 import {
+  ensureBookPdfBytes,
   exportLibraryBackupZip,
   importLibraryBackupZip,
+  syncBundledLibraryCatalog,
 } from './web/libraryTransfer';
 
 interface ToastState {
@@ -121,9 +123,13 @@ export default function App() {
     setIndicesByBookId(loadedIndices);
   }, []);
 
-  // Carregar todos os livros, índices e configurações do IndexedDB
+  // Carregar acervo pré-embarcado (se houver) e todos os livros do IndexedDB
   useEffect(() => {
-    void reloadLibraryFromDb().catch(() => {
+    const boot = async () => {
+      await syncBundledLibraryCatalog();
+      await reloadLibraryFromDb();
+    };
+    void boot().catch(() => {
       notify('Não foi possível carregar o armazenamento local.', 'error');
     });
   }, [reloadLibraryFromDb, notify]);
@@ -162,16 +168,24 @@ export default function App() {
       if (!bookIndex) {
         bookIndex = await webStorageAdapter.getBookIndex(book.id);
       }
-      const pdfBytes = await webStorageAdapter.getBookPdfBytes(book.id);
 
       if (!bookIndex) {
         notify(`Índice não encontrado para "${book.title}".`, 'error');
         return;
       }
 
+      if (book.bundledPdfUrl) {
+        const cached = await webStorageAdapter.getBookPdfBytes(book.id);
+        if (!cached || cached.byteLength === 0) {
+          notify(`Carregando PDF "${book.title}"...`);
+        }
+      }
+
+      const pdfBytes = await ensureBookPdfBytes(book);
+
       await closeActivePdf();
       let pdfDoc: PDFDocumentProxy | null = null;
-      if (pdfBytes) {
+      if (pdfBytes && pdfBytes.byteLength > 0) {
         pdfDoc = await loadPdfDocument(pdfBytes);
       }
 
@@ -310,12 +324,19 @@ export default function App() {
 
   const handleExportBackup = async () => {
     try {
-      const { booksCount } = await exportLibraryBackupZip();
-      notify(
-        `Acervo exportado com ${booksCount} ${
-          booksCount === 1 ? 'livro' : 'livros'
-        }.`
-      );
+      const { booksCount, oversizedBooks } = await exportLibraryBackupZip();
+      if (oversizedBooks.length > 0) {
+        notify(
+          `Acervo exportado (${booksCount} livros). Atenção: ${oversizedBooks.join(', ')} passa(m) de 95 MB e precisa(m) de compressão antes de subir no GitHub.`,
+          'error'
+        );
+      } else {
+        notify(
+          `Acervo exportado com ${booksCount} ${
+            booksCount === 1 ? 'livro' : 'livros'
+          }.`
+        );
+      }
     } catch {
       notify('Erro ao gerar o pacote do acervo.', 'error');
     }

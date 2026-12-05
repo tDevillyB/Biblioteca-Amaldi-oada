@@ -171,14 +171,23 @@ export const OwlbearSetupModal: React.FC<OwlbearSetupModalProps> = ({
               />
               <div>
                 <span className="font-medium text-[#F1F5F9]">
-                  4. Transfira os seus {books.length} livros para dentro do Owlbear
+                  4. Deixar os {books.length} livros pré-carregados para toda a mesa
                 </span>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#9BA3B4]">
-                  Os PDFs carregados aqui ficam no armazenamento do navegador.
-                  Clique em <strong className="text-[#E2E8F0]">Exportar Acervo (.zip)</strong>{' '}
-                  abaixo para salvar todos os seus livros e índices em um único
-                  arquivo; depois, ao abrir a extensão dentro do Owlbear Rodeo,
-                  clique em <strong className="text-[#E2E8F0]">Importar Acervo (.zip)</strong>.
+                  Clique em{' '}
+                  <strong className="text-[#E2E8F0]">Exportar Acervo (.zip)</strong>{' '}
+                  abaixo e extraia o conteúdo (
+                  <code className="font-mono text-[#E2E8F0]">catalog.json</code>,{' '}
+                  <code className="font-mono text-[#E2E8F0]">books/</code> e{' '}
+                  <code className="font-mono text-[#E2E8F0]">indices/</code>)
+                  para dentro da pasta{' '}
+                  <code className="font-mono text-[#E2E8F0]">
+                    public/library-bundle/
+                  </code>{' '}
+                  no seu repositório do GitHub (use o site do GitHub para PDFs
+                  até 25 MB, ou GitHub Desktop / git push para até 100 MB).
+                  Assim todos os jogadores já abrem a extensão com os livros
+                  prontos!
                 </p>
               </div>
             </li>
