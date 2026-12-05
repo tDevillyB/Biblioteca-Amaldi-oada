@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --fm-bg-canvas: #0C0E13;
+  --fm-bg-surface: #12151D;
+  --fm-bg-elevated: #181C26;
+  --fm-bg-hover: #1E2330;
+  --fm-border-subtle: rgba(255, 255, 255, 0.08);
+  --fm-border-strong: rgba(255, 255, 255, 0.14);
+  --fm-text-primary: #ECEFF4;
+  --fm-text-secondary: #9BA3B4;
+  --fm-text-muted: #6C7486;
+  --fm-accent: #B91C1C;
+  --fm-accent-hover: #DC2626;
+  --fm-accent-soft: rgba(185, 28, 28, 0.22);
+  --fm-highlight-secondary: rgba(217, 119, 6, 0.22);
+  --fm-highlight-active: rgba(220, 38, 38, 0.38);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--fm-bg-canvas);
+  color: var(--fm-text-primary);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Camada de texto transparente do PDF.js para seleção e cópia direta no PDF */
+.fm-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  user-select: text;
+}
+
+.fm-text-layer span,
+.fm-text-layer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.fm-text-layer ::selection {
+  background: rgba(220, 38, 38, 0.32);
+}
+
+/* Custom subtle scrollbars for Obsidian-integrated feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Biblioteca Feiticeiros & Maldições",
+  "description": "Biblioteca digital para Obsidian dedicada à consulta, indexação e pesquisa contextual dos livros de RPG Feiticeiros & Maldições.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

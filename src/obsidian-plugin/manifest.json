@@ -1,0 +1,9 @@
+{
+  "id": "biblioteca-feiticeiros-maldicoes",
+  "name": "Biblioteca Feiticeiros & Maldições",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Biblioteca digital integrada ao Obsidian para consulta, indexação e pesquisa contextual dos livros de RPG Feiticeiros & Maldições.",
+  "author": "Feiticeiros & Maldições",
+  "isDesktopOnly": false
+}

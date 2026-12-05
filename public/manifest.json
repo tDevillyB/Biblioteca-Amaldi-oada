@@ -1,0 +1,14 @@
+{
+  "name": "Biblioteca Feiticeiros & Maldições",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "Biblioteca digital integrada ao Owlbear Rodeo para consulta e pesquisa rápida nos livros de Feiticeiros & Maldições.",
+  "icon": "./icon.svg",
+  "action": {
+    "title": "Biblioteca Feiticeiros & Maldições",
+    "icon": "./icon.svg",
+    "popover": "./index.html",
+    "height": 760,
+    "width": 1120
+  }
+}
