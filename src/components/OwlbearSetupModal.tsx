@@ -104,17 +104,14 @@ export const OwlbearSetupModal: React.FC<OwlbearSetupModalProps> = ({
               />
               <div>
                 <span className="font-medium text-[#F1F5F9]">
-                  1. Envie este projeto do Google AI Studio para o GitHub
+                  1. Envie este projeto do Google AI Studio para o GitHub (Público)
                 </span>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#9BA3B4]">
-                  Como sua conta já está logada no GitHub pelo Google AI Studio,
-                  use o botão do GitHub na barra superior do AI Studio para
-                  salvar este projeto em um repositório (ex.:{' '}
-                  <code className="font-mono text-[#E2E8F0]">
-                    biblioteca-feiticeiros-maldicoes
-                  </code>
-                  ). O arquivo <code className="font-mono">manifest.json</code>{' '}
-                  do Owlbear e o fluxo automático de publicação já estão prontos.
+                  Use o botão do GitHub na barra superior do Google AI Studio e
+                  crie o repositório como{' '}
+                  <strong className="text-[#E2E8F0]">Público</strong> (planos
+                  gratuitos do GitHub só liberam GitHub Pages em repositórios
+                  públicos; seus PDFs não vão para o código).
                 </p>
               </div>
             </li>
@@ -126,7 +123,7 @@ export const OwlbearSetupModal: React.FC<OwlbearSetupModalProps> = ({
               />
               <div>
                 <span className="font-medium text-[#F1F5F9]">
-                  2. Ative o GitHub Pages no repositório
+                  2. Ative o GitHub Pages e confira a aba Actions
                 </span>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#9BA3B4]">
                   No GitHub, acesse{' '}
@@ -134,10 +131,11 @@ export const OwlbearSetupModal: React.FC<OwlbearSetupModalProps> = ({
                     Settings → Pages → Build and deployment → Source
                   </strong>{' '}
                   e escolha{' '}
-                  <strong className="text-[#E2E8F0]">GitHub Actions</strong>.
-                  Aguarde cerca de 1 minuto até a aba{' '}
-                  <strong className="text-[#E2E8F0]">Actions</strong> concluir a
-                  publicação.
+                  <strong className="text-[#E2E8F0]">GitHub Actions</strong>. Em
+                  seguida, abra a aba{' '}
+                  <strong className="text-[#E2E8F0]">Actions</strong> e clique
+                  em <strong className="text-[#E2E8F0]">Run workflow</strong> se
+                  a publicação ainda não tiver rodado.
                 </p>
               </div>
             </li>
@@ -149,14 +147,16 @@ export const OwlbearSetupModal: React.FC<OwlbearSetupModalProps> = ({
               />
               <div>
                 <span className="font-medium text-[#F1F5F9]">
-                  3. Adicione a URL do manifesto no Owlbear Rodeo
+                  3. Teste a URL no navegador e cole no Owlbear Rodeo
                 </span>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#9BA3B4]">
-                  Abra sua sala no Owlbear Rodeo →{' '}
+                  Abra a URL abaixo em uma nova aba do navegador — ela precisa
+                  exibir o texto JSON (sem Erro 404). Depois cole essa mesma URL
+                  em{' '}
                   <strong className="text-[#E2E8F0]">
-                    Extensions → Add Custom Extension
-                  </strong>{' '}
-                  e cole o endereço abaixo trocando seu usuário e repositório:
+                    Owlbear Rodeo → Extensions → Add Custom Extension
+                  </strong>
+                  :
                 </p>
                 <code className="mt-1.5 block rounded border border-white/[0.08] bg-[#0C0E13] px-3 py-2 font-mono text-xs text-[#E2E8F0]">
                   https://&lt;seu-usuario&gt;.github.io/&lt;nome-do-repo&gt;/manifest.json

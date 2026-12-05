@@ -2,7 +2,7 @@ name: Publicar Extensão no GitHub Pages (Owlbear Rodeo)
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
@@ -24,13 +24,34 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
 
       - name: Instalar dependências
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Gerar build estático (dist)
         run: npm run build
+
+      - name: Ajustar URLs absolutas no manifest.json do Owlbear Rodeo
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const baseUrl = (process.env.PAGES_BASE_URL || "").replace(/\/+$/, "");
+            if (baseUrl) {
+              const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8"));
+              manifest.icon = `${baseUrl}/icon.svg`;
+              manifest.action.icon = `${baseUrl}/icon.svg`;
+              manifest.action.popover = `${baseUrl}/index.html`;
+              fs.writeFileSync("dist/manifest.json", JSON.stringify(manifest, null, 2));
+              console.log("manifest.json atualizado para:", baseUrl);
+            }
+          '
 
       - name: Enviar artefato para o GitHub Pages
         uses: actions/upload-pages-artifact@v3
